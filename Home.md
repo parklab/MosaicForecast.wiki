@@ -37,10 +37,16 @@ Please refer to “https://github.com/parklab/MosaicForecast” for the specific
 “Docker is a tool designed to make it easier to create, deploy, and run applications by using containers. Containers allow a developer to package up an application with all of the parts it needs, such as libraries and other dependencies, and ship it all out as one package.”  
 Docker could be download and install docker as described in their website: https://docs.docker.com/ 
 
-We have created a docker image with all dependencies of Mosaicforecast installed (https://hub.docker.com/r/yanmei/mosaicforecast), and you could pull the image from docker hub through the command below: 
+We have created a docker image with all dependencies of Mosaicforecast installed for GRCh37/hg19(https://hub.docker.com/r/yanmei/mosaicforecast), and you could pull the image from docker hub through the command below: 
 
 `docker image pull yanmei/mosaicforecast:0.0.1` 
-# How to share data between the Docker container and the Host
+
+if you use GRCh38/hg38, please pull this image below:
+
+`docker image pull yanmei/mosaicforecast_hg38:0.0.1`
+
+
+# How to share data between the Docker container and the Host?
 
 For example, by using the commands below, you would be able to read and write data from your local directory from the docker container:
 
@@ -206,12 +212,12 @@ In order to eliminate the possibility of removing biological meaningful signals 
 # Could I relax or strengthen the criteria to call mosaics by using MosaicForecast and how to?
 Yes. Given that different studies have different aims and would have different compromises between sensitivity and specificity, there are three ways to adjust the criteria:
 
-## Adjust the input variant call-set:
+### Adjust the input variant call-set:
 You could use one or multiple methods to call raw variants as input of MF, such as Mutect2-PON, GATK haplotype caller (set the ploidy number to ＞2, in order to be able to call variants with low AFs), MosaicHunter and even samtools mpileup (by simply extracting variants with ≥2% alt alleles across the genome). Although our model is trained based on callstes from Mutect2-PON, we also tried the pre-trained model on other callsets and proved that our model could augment specificity of other methods in detecting mosaics. For example, the validation rate increased from 1.8% to 42.3% for samtools-mpileup by applying our model.
 To maximize the specificity and sentivity of your toolchain, you could also train a different model by using MF.
-## Through adjusting threshold of genotyping probabilities:
+### Through adjusting threshold of genotyping probabilities:
 Based on our experience, higher probabilities of the “mosaic” genotype would give rise to higher validation rate. You could set a different threshold of the “mosaic” column to relax or strengthen the criteria of calling mosaics.
-## Through adjust filters:
+### Through adjust filters:
 You could adjust several filters of MF, such as the variant allele fractions. Now we don’t include regions with mappablity issues (UMAP mappability score=0, the “mappability” column), and you could include the region back at the cost of having higher FP rate.
 
 # Are there additional filters that you suggested to use？
