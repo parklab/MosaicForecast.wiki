@@ -21,7 +21,7 @@
 - [Could I call somatic indels from simple repeat regions?](#could-i-call-somatic-indels-from-simple-repeat-regions)
 - [Could I use PCR-based samples to call somatic indels?](#could-i-use-PCR-based-samples-to-call-somatic-indels)
 
-# What is MosaicForecast and how to download
+# What is MosaicForecast and how to download？
 
 MosaicForecast (MF) is a machine learning method that leverages read-based phasing and read-level features to accurately detect mosaic SNVs (SNPs, small indels) from NGS data. It builds on existing algorithms to achieve a multifold increase in specificity. 
 
@@ -30,10 +30,10 @@ See more details on “https://github.com/parklab/MosaicForecast”.
 You could download it through this command:  
 `git clone https://github.com/parklab/MosaicForecast.git` 
 
-# What are the dependencies of MosaicForecast and how to install them
+# What are the dependencies of MosaicForecast and how to install them？
 Please refer to “https://github.com/parklab/MosaicForecast” for the specific dependencies. You could either set up an environment with dependencies by using conda (see below in question #5) or use the environment we’ve built with docker (see below). 
 
-# How to install docker and how could I use it to build an environment with all dependencies installed
+# How to install docker and how could I use it to build an environment with all dependencies installed？
 “Docker is a tool designed to make it easier to create, deploy, and run applications by using containers. Containers allow a developer to package up an application with all of the parts it needs, such as libraries and other dependencies, and ship it all out as one package.”  
 Docker could be download and install docker as described in their website: https://docs.docker.com/ 
 
@@ -90,7 +90,7 @@ https://github.com/parklab/MosaicForecast/tree/master/Snakemake
 
 Basically, it’s a four-step procedure summarized below (following procedure is based on GATK4.1.0.0, we also have a snakemake pipeline in under the github directory, which parallelize the running by scatter-gather different genomic regions): 
 
-## Step1: Run Mutect2 in tumor-only mode for each normal sample.
+### Step1: Run Mutect2 in tumor-only mode for each normal sample.
 
 `gatk Mutect2 \`
 
@@ -110,7 +110,7 @@ Basically, it’s a four-step procedure summarized below (following procedure is
 
 The “af-only-gnomad.vcf.gz” could be downloaded from ftp://ftp.broadinstitute.org/bundle/Mutect2/ as described in https://gatk.broadinstitute.org/hc/en-us/articles/360036212652. b37. b37 version (ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/Mutect2/af-only-gnomad.raw.sites.b37.vcf.gz) and hg38 version (ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/Mutect2/af-only-gnomad.hg38.vcf.gz) are provided.
 
-## Step 2: Combine the normal calls from mulusing CreateSomaticPanelOfNormals.
+### Step 2: Combine the normal calls from mulusing CreateSomaticPanelOfNormals.
 
 `gatk CreateSomaticPanelOfNormals \`
 
@@ -126,7 +126,7 @@ Format of normal_for_pon_vcf.args:
 
      normal3_for_pon.vcf.gz
 
-## Step 3: call raw somatic variants with Single tumor sample mode.
+### Step 3: call raw somatic variants with Single tumor sample mode.
 
 `  gatk Mutect2 \` 
 
@@ -146,7 +146,7 @@ Format of normal_for_pon_vcf.args:
 
    `-O tumor_unmatched_m2_snvs_indels.vcf.gz`
 
-## Step 4: filter somatic variants:
+### Step 4: filter somatic variants:
 
 `gatk FilterMutectCalls \`
 
@@ -214,29 +214,29 @@ Based on our experience, higher probabilities of the “mosaic” genotype would
 ## Through adjust filters:
 You could adjust several filters of MF, such as the variant allele fractions. Now we don’t include regions with mappablity issues (UMAP mappability score=0, the “mappability” column), and you could include the region back at the cost of having higher FP rate.
 
-# Are there additional filters that you suggested to use
+# Are there additional filters that you suggested to use？
 We would suggest checking the total number of mosaics called from each individual, and if an individual carries exceptionally high number of mosaics, it’s most probably there are some contamination problems.
 
 When the read depth is extremely high (i.e. twice or 1.5 time as high as the average depth), it’s likely that this region has non-unique mapping problems.
 
-# Does the brain WGS-trained model generalize well to other datasets
+# Does the brain WGS-trained model generalize well to other datasets？
 Our model generalizes well to WGS data (Illumina HiSeq, paired-end sequencing, PCR-free). If you have sequencing data with a quite different chemistry (exome capture or panel sequencing), it’s highly suggested to train a customized model.
 
-# What if I do not have experimental evaluations to correct phasing
+# What if I do not have experimental evaluations to correct phasing？
 We strongly recommend using Refined genotypes instead of Phasing genotypes, since ~50% of hap=3 sites were validated as "repeat" variants in our dataset:
  
 In case you don't have experimentally evaluated sites, it's ok to manually-check ~100 hap=3 sites with igv, and mark the sites in messy regions as "repeat". Please refer to https://github.com/parklab/MosaicForecast/ for some examples of "hap=3" sites experimentally evaluated as "repeat", and examples of "hap=3" sites experimentally evaluated as true positive mosaics.
  
 
-# Is model trained with data at one depth applicable to calling mosaics in other datasets with different read depths
+# Is model trained with data at one depth applicable to calling mosaics in other datasets with different read depths？
 The model is fairly robust in that regard. We examined the performance of models trained with test datasets of read depths 50-250X. With both simulated and real WGS data, the models performed robustly across different read depths, although the performance is optimal when training and testing datasets have similar coverages.
 
-# How to deal with haploid chromosomes
+# How to deal with haploid chromosomes？
 Our model is trained using all phasable sites from diploid chromosomes (autosomal chromosomes and chrX in female) and is applied to non-phasable sites including those from haploid chromosomes (chrX/Y in male). The performance on haploid chromosomes is only slightly worse: the IonTorrent validation rates on the 60 PCR-free samples were ~95% (154/162) for sites from diploid chromosomes and ~83% (15/18) for sites in haploid chromosomes (Supplementary Table 8).
-# Could I call somatic indels from simple repeat regions
+# Could I call somatic indels from simple repeat regions？
 No. Somatic indel calling is extremely challenging given the polymerase slippage problems, and polymerase slippage problems become more serious in simple repeat regions. We would suggest excluding all of the simple repeat regions when calling mosaic indels.
 
-# Could I use PCR-based samples to call somatic indels
+# Could I use PCR-based samples to call somatic indels？
 No. In our data, none of candidate indels from PCR-based samples were validated true. It’s probably because of the polymerase slippage problem is more serious in sequencing data from PCR-based samples. 
 
 # References:
