@@ -57,6 +57,7 @@ Please note that "`${your_local_directory}:/MF`" is the absolute path of your lo
 You could run MosaicForecast by using the docker image and read/write from your local directory afterwards. For example, you could run the command lines below to run phasing:
 
 `gunzip hs37d5.fa.gz`
+
 `Phase.py /MF/demo/ /MF/demo/phasing hs37d5.fa /MF/demo/test.input 20 k24.umap.wg.bw 4`
 # How to use conda to set environment on cluster?
 You could install conda first:
