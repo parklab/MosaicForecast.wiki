@@ -58,7 +58,7 @@ You could run MosaicForecast by using the docker image and read/write from your 
 
 `gunzip hs37d5.fa.gz`
 `Phase.py /MF/demo/ /MF/demo/phasing hs37d5.fa /MF/demo/test.input 20 k24.umap.wg.bw 4`
-# How to use conda to set environment on cluster
+# How to use conda to set environment on cluster?
 You could install conda first:
 
 `wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh`
