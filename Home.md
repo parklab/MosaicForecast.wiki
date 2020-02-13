@@ -33,7 +33,7 @@ git clone https://github.com/parklab/MosaicForecast.git
 ``` 
 
 # What are the dependencies of MosaicForecast and how to install them？
-Please refer to “https://github.com/parklab/MosaicForecast” for the specific dependencies. You could either set up an environment with dependencies by using conda (see below in question #5) or use the environment we’ve built with docker (see below). 
+Please refer to “https://github.com/parklab/MosaicForecast” for the specific dependencies. You could either set up an environment with dependencies by using conda or use the environment we’ve built with docker (see below). 
 
 # How to install docker and how could I use it to build an environment with all dependencies installed？
 “Docker is a tool designed to make it easier to create, deploy, and run applications by using containers. Containers allow a developer to package up an application with all of the parts it needs, such as libraries and other dependencies, and ship it all out as one package.”  
