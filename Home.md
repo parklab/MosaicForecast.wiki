@@ -39,43 +39,58 @@ Docker could be download and install docker as described in their website: https
 
 We have created a docker image with all dependencies of Mosaicforecast installed for GRCh37/hg19(https://hub.docker.com/r/yanmei/mosaicforecast), and you could pull the image from docker hub through the command below: 
 
-`docker image pull yanmei/mosaicforecast:0.0.1` 
+```
+docker image pull yanmei/mosaicforecast:0.0.1
+``` 
 
 if you use GRCh38/hg38, please pull this image below:
 
-`docker image pull yanmei/mosaicforecast_hg38:0.0.1`
+```
+docker image pull yanmei/mosaicforecast_hg38:0.0.1
+```
 
 
 # How to share data between the Docker container and the Host?
 
 For example, by using the commands below, you would be able to read and write data from your local directory from the docker container:
 
-`docker run -v ${your_local_directory}:/MF --rm -it yanmei/mosaicforecast:0.0.1 /bin/bash` 
+```
+docker run -v ${your_local_directory}:/MF --rm -it yanmei/mosaicforecast:0.0.1 /bin/bash
+``` 
 
 Please note that "`${your_local_directory}:/MF`" is the absolute path of your local mosaicforecast directory. After attaching your local MF directory to the docker container, you would be able to read and write from that directory in your docker container. The attached directory in the docker container would be "/MF". 
 
 You could run MosaicForecast by using the docker image and read/write from your local directory afterwards. For example, you could run the command lines below to run phasing:
 
-`gunzip hs37d5.fa.gz`
-
-`Phase.py /MF/demo/ /MF/demo/phasing hs37d5.fa /MF/demo/test.input 20 k24.umap.wg.bw 4`
+```
+gunzip hs37d5.fa.gz
+Phase.py /MF/demo/ /MF/demo/phasing hs37d5.fa /MF/demo/test.input 20 k24.umap.wg.bw 4
+```
 # How to use conda to set environment on cluster?
 You could install conda first:
 
-`wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh`
-`bash Miniconda3-latest-Linux-x86_64.sh`
+```
+wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh 
+bash Miniconda3-latest-Linux-x86_64.sh
+```
 
 and then set up an environment using conda through this command:
 
-`conda env create --name MF --file environment.yaml`
+```
+conda env create --name MF --file environment.yaml
+```
 
 The environment 'MF' could be activated through this command:
 
-`conda activate MF`
+```
+conda activate MF
+```
 
 Other dependencies and resources could be downloaded though running:
 
-`bash downloads.sh`
+```
+bash downloads.sh
+```
 
 # How to generate the variant call set as input of MosaicForecast?
 In our paper, we used Mutect2 panel-of-normals strategy (v3.5, v3.6 or v3.7, v4.1.0.0 could all work) to call raw somatic variants.
@@ -99,76 +114,61 @@ Basically, it’s a four-step procedure summarized below (following procedure is
 
 ### Step1: Run Mutect2 in tumor-only mode for each normal sample.
 
-`gatk Mutect2 \`
-
-   `-R ref_fasta.fa \`
-
-   `-I normal1.bam \`
-
-   `-tumor normal1_sample_name \`
-
-   `--germline-resource af-only-gnomad.vcf.gz \`
-
-   `-L intervals.list \`
-
-   `--interval-padding 100 \`
-
-   `-O normal1_for_pon.vcf.gz`
+```
+gatk Mutect2 \
+   -R ref_fasta.fa \
+   -I normal1.bam \
+   -tumor normal1_sample_name \
+   --germline-resource af-only-gnomad.vcf.gz \
+   -L intervals.list \
+   --interval-padding 100 \
+   -O normal1_for_pon.vcf.gz
+```
 
 The “af-only-gnomad.vcf.gz” could be downloaded from ftp://ftp.broadinstitute.org/bundle/Mutect2/ as described in https://gatk.broadinstitute.org/hc/en-us/articles/360036212652. b37. b37 version (ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/Mutect2/af-only-gnomad.raw.sites.b37.vcf.gz) and hg38 version (ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/Mutect2/af-only-gnomad.hg38.vcf.gz) are provided.
 
 ### Step 2: Combine the normal calls from mulusing CreateSomaticPanelOfNormals.
 
-`gatk CreateSomaticPanelOfNormals \`
-
-   `-vcfs normals_for_pon_vcf.args \`
-
-   `-O pon.vcf.gz`
+```
+gatk CreateSomaticPanelOfNormals \
+   -vcfs normals_for_pon_vcf.args \
+   -O pon.vcf.gz
+```
 
 Format of normal_for_pon_vcf.args:
-
+```
      normal1_for_pon.vcf.gz
-
      normal2_for_pon.vcf.gz
-
      normal3_for_pon.vcf.gz
-
+```
 ### Step 3: call raw somatic variants with Single tumor sample mode.
 
-`  gatk Mutect2 \` 
-
-   `-R ref_fasta.fa \` 
-
-   `-I tumor.bam \` 
-
-   `-tumor tumor_sample_name \`
-
-   `--germline-resource af-only-gnomad.vcf.gz \`
-
-   `--pon pon.vcf.gz \`
-
-   `-L intervals.list \`
-
-   `--interval-padding 100 \`
-
-   `-O tumor_unmatched_m2_snvs_indels.vcf.gz`
+``` 
+gatk Mutect2 \
+   -R ref_fasta.fa \ 
+   -I tumor.bam \
+   -tumor tumor_sample_name \
+   --germline-resource af-only-gnomad.vcf.gz \
+   --pon pon.vcf.gz \
+   -L intervals.list \
+   --interval-padding 100 \
+   -O tumor_unmatched_m2_snvs_indels.vcf.gz
 
 ### Step 4: filter somatic variants:
 
-`gatk FilterMutectCalls \`
-
-`-R ref_fasta.fa \`
-
-`-v tumor_unmatched_m2_snvs_indels.vcf.gz \`
-
-`-O tumor_unmatched_m2_snvs_indels_filtered.vcf.gz `
-
+```
+gatk FilterMutectCalls \
+   -R ref_fasta.fa \
+   -v tumor_unmatched_m2_snvs_indels.vcf.gz \ 
+   -O tumor_unmatched_m2_snvs_indels_filtered.vcf.gz 
+```
 To generate a raw call-set from Mutect2, Variants tagged as “`panel_of_normals`”, “`str_contraction`”, “`triallelic_site`” or “`t_lod_fstar`” by GATK3 were excluded; variants within Segmental duplication regions and “clustered regions” with misalignment issues were excluded; variants with <0.02 AF calculated by Mutect2 were excluded;  Variants with VAF ≥0.4 or present in the gnomAD database1 were removed as likely germline variants. For mosaic indels specifically, variants within simple repeats2, and RepeatMasker regions were also excluded.
 
 We have made a script to do preliminary filtering (allele fractions, filtrations, excluding Segmental duplication regions and hard-to-map regions) based on GATK3 MuTect2-PoN calls, additional filtrations still need to be done to filter variants present in gnomAD database (as described below in question #7):
 
-`Python MuTect2-PoN_filter.py test demo/test.Mutect2.vcf resources/SegDup_and_clustered.bed`
-
+```
+Python MuTect2-PoN_filter.py test demo/test.Mutect2.vcf resources/SegDup_and_clustered.bed
+```
 
 For GATK4, variants tagged as “`panel_of_normals`”, “`str_contraction`”, “`multiallelic`” or “`t_lod`” were excluded. Refer to our Snakemake pipeline on github.
 
@@ -182,26 +182,30 @@ http://annovar.openbioinformatics.org/en/latest/user-guide/download/#annovar-mai
 
 You could download genomAD to the directory “humandb/” through this command:
 
-`annotate_variation.pl -buildver hg19 -downdb -webfrom annovar gnomad_genome humandb/`
+```
+annotate_variation.pl -buildver hg19 -downdb -webfrom annovar gnomad_genome humandb/
+```
 
 You could then add information of the gnomAD MAFs to your variants (ex1.avinput):
 
-`annotate_variation.pl -filter -buildver hg19 -dbtype gnomad_genome ex1.avinput humandb/`
+```
+annotate_variation.pl -filter -buildver hg19 -dbtype gnomad_genome ex1.avinput humandb/
+```
 
 Then you could choose a threshold to do MAF filtration. We suggest keeping all “filtered” sites and the “dropped” sites with MAF=0.
 
 # How to exclude variants within certain regions such as Segmental Duplication regions
 You could easily exclude certain genomic regions using bedtools. We have installed bedtools in the docker image, you could also install it following the instructions from their Website (https://bedtools.readthedocs.io/en/latest/content/installation.html):
 
-`wget https://github.com/arq5x/bedtools2/releases/download/v2.28.0/bedtools-2.28.0.tar.gz`
-
-`tar -zxvf bedtools-2.28.0.tar.gz`
-
-`cd bedtools2`
-
-`make`
-
+```
+wget https://github.com/arq5x/bedtools2/releases/download/v2.28.0/bedtools-2.28.0.tar.gz
+tar -zxvf bedtools-2.28.0.tar.gz
+cd bedtools2
+make
+```
+```
 Usage: bedtools subtract [OPTIONS] -a <bed/gff/vcf> -b <bed/gff/vcf>
+```
 
 # Could I use case-control design instead of panel-of-normals to call mosaics in non-cancer samples
 Unlike somatic variants in cancer samples, a large proportion of mosaic variants in non-cancer samples do not have selective advantages and would present in multiple tissues3. As a result, using a case-control design using a matched “normal” tissue from the same individual could cause a great loss in sensitivity.
