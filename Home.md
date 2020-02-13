@@ -28,7 +28,9 @@ MosaicForecast (MF) is a machine learning method that leverages read-based phasi
 See more details on “https://github.com/parklab/MosaicForecast”. 
 
 You could download it through this command:  
-`git clone https://github.com/parklab/MosaicForecast.git` 
+```
+git clone https://github.com/parklab/MosaicForecast.git
+``` 
 
 # What are the dependencies of MosaicForecast and how to install them？
 Please refer to “https://github.com/parklab/MosaicForecast” for the specific dependencies. You could either set up an environment with dependencies by using conda (see below in question #5) or use the environment we’ve built with docker (see below). 
