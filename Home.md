@@ -15,7 +15,7 @@
 - [Could I relax or strengthen the criteria to call mosaics by using MosaicForecast and how to?](#could-i-relax-or-strengthen-the-criteria-to-call-mosaics-by-using-MosaicForecast-and-how-to)
 - [Are there additional filters that you suggested to use?](#are-there-additional-filters-that-you-suggested-to-use)
 - [Does the brain WGS-trained model generalize well to other datasets?](#does-the-brain-WGS-trained-model-generalize-well-to-other-datasets)
-- [What if I do not have experimental evaluations to correct phasing](#What-if-I-do-not-have-experimental-evaluations-to-correct-phasing)
+- [What if I do not have experimental evaluations to correct phasing?](#What-if-I-do-not-have-experimental-evaluations-to-correct-phasing)
 - [Is model trained with data at one depth applicable to calling mosaics in other datasets with different read depths?](#is-model-trained-with-data-at-one-depth-applicable-to-calling-mosaics-in-other-datasets-with-different-read-depths)
 - [How to deal with haploid chromosomes?](#how-to-deal-with-haploid-chromosomes)
 - [Could I call somatic indels from simple repeat regions?](#could-i-call-somatic-indels-from-simple-repeat-regions)
