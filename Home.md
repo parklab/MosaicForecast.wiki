@@ -153,7 +153,7 @@ gatk Mutect2 \
    -L intervals.list \
    --interval-padding 100 \
    -O tumor_unmatched_m2_snvs_indels.vcf.gz
-
+```
 ### Step 4: filter somatic variants:
 
 ```
