@@ -236,7 +236,7 @@ When the read depth is extremely high (i.e. twice or 1.5 time as high as the ave
 # Does the brain WGS-trained model generalize well to other datasets？
 Our model generalizes well to WGS data (Illumina HiSeq, paired-end sequencing, PCR-free). If you have sequencing data with a quite different chemistry (exome capture or panel sequencing), it’s highly suggested to train a customized model.
 
-# What if I do not have experimental evaluations to correct phasing？
+# What if I do not have experimental evaluations to correct phasing?
 We strongly recommend using Refined genotypes instead of Phasing genotypes, since ~50% of hap=3 sites were validated as "repeat" variants in our dataset:
  
 In case you don't have experimentally evaluated sites, it's ok to manually-check ~100 hap=3 sites with igv, and mark the sites in messy regions as "repeat". Please refer to https://github.com/parklab/MosaicForecast/ for some examples of "hap=3" sites experimentally evaluated as "repeat", and examples of "hap=3" sites experimentally evaluated as true positive mosaics.
